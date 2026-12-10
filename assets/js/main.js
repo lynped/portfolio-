@@ -56,22 +56,52 @@ function initMobileMenu() {
   const mobileBackdrop = document.getElementById('mobile-backdrop');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
+  let backdropTimer;
+  const lastMenuLink = mobileMenu.querySelector('a[href^="tel:"]');
+
   function openMenu() {
+    clearTimeout(backdropTimer);
+    mobileMenu.inert = false;
+    openBtn.setAttribute('aria-expanded', 'true');
     mobileMenu.classList.remove('translate-x-full');
     mobileBackdrop.classList.remove('hidden', 'opacity-0');
     mobileBackdrop.classList.add('opacity-100');
     document.body.style.overflow = 'hidden';
+    closeBtn.focus({ preventScroll: true });
   }
 
   function closeMenu() {
+    if (mobileMenu.inert) return;
+    openBtn.setAttribute('aria-expanded', 'false');
+    mobileMenu.inert = true;
+    openBtn.focus({ preventScroll: true });
     mobileMenu.classList.add('translate-x-full');
     mobileBackdrop.classList.remove('opacity-100');
     mobileBackdrop.classList.add('opacity-0');
-    setTimeout(() => {
+    backdropTimer = setTimeout(() => {
       mobileBackdrop.classList.add('hidden');
     }, 300);
     document.body.style.overflow = '';
   }
+
+  mobileMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu();
+    }
+    if (event.key !== 'Tab') return;
+    if (event.shiftKey && document.activeElement === closeBtn) {
+      event.preventDefault();
+      lastMenuLink.focus();
+    } else if (!event.shiftKey && document.activeElement === lastMenuLink) {
+      event.preventDefault();
+      closeBtn.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 768px)').addEventListener('change', event => {
+    if (event.matches) closeMenu();
+  });
 
   if (openBtn) openBtn.addEventListener('click', openMenu);
   if (closeBtn) closeBtn.addEventListener('click', closeMenu);
