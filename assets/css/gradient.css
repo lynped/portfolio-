@@ -1,0 +1,78 @@
+/* Keep the light behind the content and clip it to the current section. */
+:root {
+  --cobalt: 49 105 245;
+  --amber: 255 135 33;
+  --cool-ink: #123c9d;
+  --warm-ink: #a73506;
+  --wash-alpha: .33;
+}
+:root.dark {
+  --cobalt: 61 107 255;
+  --amber: 255 122 25;
+  --cool-ink: #94caff;
+  --warm-ink: #ffbe71;
+  --wash-alpha: .38;
+}
+main > section, footer { isolation: isolate; }
+footer { position: relative; }
+.cursor-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
+}
+.cursor-field > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(560px, 59vw, 970px);
+  aspect-ratio: 1;
+  opacity: 0;
+  transition: opacity .38s ease-out;
+}
+.cursor-field > i.lit { opacity: 1; transition-duration: .16s; }
+.cursor-field > i::before, .cursor-field > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cursor-field > i::before {
+  background: radial-gradient(ellipse 41% 42% at 39% 45%, rgb(var(--cobalt)/var(--wash-alpha)), rgb(var(--cobalt)/.13) 47%, transparent 100%);
+  opacity: var(--blue);
+}
+.cursor-field > i::after {
+  background: radial-gradient(ellipse 38% 38% at 61% 54%, rgb(var(--amber)/var(--wash-alpha)), rgb(var(--amber)/.14) 47%, transparent 100%);
+  opacity: var(--orange);
+}
+@media screen and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    html:root .ink-target, html:root #hero h1 .ink-target.bg-clip-text {
+      background-image: radial-gradient(ellipse 264px 176px at var(--gx) var(--gy), var(--warm-ink) 19%, var(--cool-ink) 57%, var(--ink-rest, var(--ink)) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #hero h1 .ink-target { --ink-rest: var(--link); }
+    .kpi-counter.ink-target { --ink-rest: var(--accent); }
+  }
+  html:root .light-target,
+  html:root :is(#hero, #contact, #projects .project-card, header) .light-target {
+    background-image: radial-gradient(ellipse 246px 185px at var(--gx) var(--gy), rgb(var(--amber)/.24), rgb(var(--cobalt)/.13) 56%, transparent 100%);
+  }
+  html:root .light-target:is(.bg-blue-600, .active-filter),
+  html:root :is(#hero, #contact, header) a.light-target.bg-blue-600,
+  html:root #projects .project-card .light-target.bg-gradient-to-br {
+    background-image: radial-gradient(ellipse 230px 185px at var(--gx) var(--gy), #ad430b 3%, #8c3420 24%, #194c9e 62%, transparent 100%);
+  }
+  html:root #hero .light-target.aspect-square {
+    background-image: radial-gradient(circle 260px at var(--gx) var(--gy), rgb(var(--amber)/.44), rgb(var(--cobalt)/.17) 60%, transparent);
+  }
+  html:root .light-target:is(.glass-card, .project-card) {
+    border-color: color-mix(in srgb, var(--link) 37%, var(--line));
+  }
+}
+@media print, (forced-colors: active), (prefers-reduced-motion: reduce) {
+  .cursor-field { display: none; }
+}
