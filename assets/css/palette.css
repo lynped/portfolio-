@@ -1,0 +1,122 @@
+/* Warm neutrals for reading, navy for actions, forest for results. */
+:root {
+  --brand: #16365D;
+  --hover: #102844;
+  --link: #16365D;
+  --accent: #174A42;
+  --accent-text: #174A42;
+  --page: #F8F7F4;
+  --alt: #EEEFEA;
+  --card: #FFFFFF;
+  --line: #DEDFDB;
+  --ink: #24272B;
+  --body: #454B50;
+  --muted: #596169;
+  --tint: #E8EDF2;
+  --wash: #F3F5F6;
+  --outline: #C7D2DC;
+  --highlight: #E6F1EB;
+  --highlight-line: #C3DCD0;
+  --photo: #E8E7E2;
+  --p1: #193754;
+  --p2: #263F53;
+  --p3: #233B4C;
+  --p4: #1E354D;
+  --pale: #DFE9F0;
+}
+:root.dark {
+  --brand: #315A82;
+  --hover: #254768;
+  --link: #AACBE9;
+  --accent: #95D3B9;
+  --accent-text: #B1DFC9;
+  --page: #15181B;
+  --alt: #1B1F23;
+  --card: #22272C;
+  --line: #3A434A;
+  --ink: #F6F5F1;
+  --body: #D2D6D9;
+  --muted: #AAB4BC;
+  --tint: #2D3C4A;
+  --wash: #283139;
+  --outline: #455766;
+  --highlight: #1C3933;
+  --highlight-line: #36574E;
+  --photo: #363B3E;
+  --p1: #1C3853;
+  --p2: #253F54;
+  --p3: #233B4D;
+  --p4: #20364B;
+  --pale: #DFE9F0;
+}
+
+/* Keep the section markers and career milestones in the same green as the figures. */
+html:root main section .w-16.h-1,
+html:root #experience .rounded-full .rounded-full,
+html:root #hero .animate-pulse.rounded-full {background:var(--accent)}
+html:root #experience .rounded-full.border-4 {border-color:var(--accent)}
+html:root #experience .glass-card > .inline-flex {color:var(--accent-text);background:var(--highlight)}
+html:root #experience .absolute.bg-gradient-to-b {background:var(--highlight-line)}
+html:root #hero .animate-float .text-sm {color:var(--accent)}
+html:root #hero .rounded-3xl:not(.blur-lg) {box-shadow:0 10px 32px -15px rgb(27 33 38 / 24%),0 2px 5px rgb(27 33 38 / 4%)}
+
+/* The page keeps the original HTML, typography, dimensions and corner radii. */
+html:root body.bg-slate-50 {background:var(--page); color:var(--ink)}
+html:root .glass-nav {background:color-mix(in srgb,var(--card) 95%,transparent);border-color:var(--line)}
+html:root .glass-card, html:root .project-card, html:root #mobile-menu, html:root .bg-white, html:root .theme-toggle-btn {background-color:var(--card);border-color:var(--line)}
+html:root footer.border-t, html:root #about, html:root #projects {background-color:var(--alt)}
+html:root .bg-slate-50, html:root .bg-slate-100, html:root .bg-slate-200 {background-color:var(--wash)}
+html:root .bg-slate-200,html:root .filter-btn:not(.active-filter) {background-color:var(--tint)}
+html:root :is(.border-slate-100,.border-slate-200,.border-slate-300,[class*="border-slate-200/"]) {border-color:var(--line)}
+html:root :is(.text-slate-900,.text-slate-800) {color:var(--ink)}
+html:root :is(.text-slate-600,.text-slate-700) {color:var(--body)}
+html:root :is(.text-slate-400,.text-slate-500) {color:var(--muted)}
+html:root .rounded-3xl {box-shadow:0 10px 30px -12px rgb(12 20 28 / 20%),0 2px 5px rgb(12 20 28 / 4%)}
+html:root #hero :is(.blur-3xl,.blur-lg),html:root .project-card .blur-xl {background:none;box-shadow:none}
+html:root #hero .aspect-square {background-color:var(--photo)}
+html:root #hero .aspect-square .bg-gradient-to-t {background-image:linear-gradient(to top,rgba(8,13,17,.9),rgba(8,13,17,.45),transparent)}
+html:root #hero .aspect-square .text-blue-300 {color:var(--pale)}
+html:root .shimmer-btn::after {content:none}
+html:root :is(.shadow-md,.shadow-lg,.shadow-xl) {box-shadow:0 3px 8px rgb(10 16 22 / 9%)}
+html:root ::selection {background-color:var(--brand);color:white}
+html:root ::-webkit-scrollbar-thumb:hover {background-color:var(--link)}
+html:root :is(a,button):focus-visible {outline:2px solid var(--link);outline-offset:3px;--tw-ring-color:var(--link)}
+/* Brand, navigation and secondary actions */
+html:root header .bg-gradient-to-tr,html:root .bg-blue-600,html:root .filter-btn.active-filter {background:var(--brand);color:white}
+html:root #hero h1 .bg-clip-text {background:none;color:var(--link)}
+html:root .nav-link.active-nav,html:root .nav-link:hover,html:root .mobile-nav-link:hover,html:root .theme-toggle-btn:hover,html:root .group:hover :is(h5,.tracking-tight),html:root a.hover\:text-blue-600:hover {color:var(--link)}
+html:root .nav-link.active-nav::after {background:var(--link)}
+html:root .filter-btn:not(.active-filter):hover,html:root a:is(.hover\:bg-blue-50,.hover\:bg-slate-100):hover,html:root .copy-btn:hover {background:var(--outline);color:var(--ink)}
+html:root .filter-btn.active-filter:hover,html:root :is(a,button):is(.hover\:bg-blue-600,.hover\:bg-blue-700):hover {background:var(--hover);color:white}
+html:root #contact .group:hover .group-hover\:bg-white {background:var(--card);color:var(--link)}
+html:root :is(.theme-toggle-btn,.glass-card,.project-card):hover,html:root .group:hover .glass-card {border-color:var(--link)}
+/* Shared utility colors, preserving brand artwork inside the tool icons */
+html:root :is(.text-blue-500,.text-blue-600,.text-blue-700,.text-amber-500,.text-amber-600,.text-amber-700,.text-purple-600,.text-purple-700,.text-red-500,.text-red-600,.text-red-700,.text-indigo-500,.text-indigo-600,.text-indigo-700,.text-emerald-500,.text-emerald-600,.text-emerald-700,.text-rose-600) {color:var(--link)}
+html:root :is(.bg-blue-100,.bg-amber-100,.bg-emerald-100,.bg-indigo-100,.bg-purple-100,.bg-rose-100,.bg-red-100,.bg-blue-500\/10,.bg-emerald-500\/10,.bg-indigo-500\/10) {background:var(--tint)}
+html:root :is(.bg-blue-50,.bg-blue-50\/80,.bg-amber-50,.bg-emerald-50,.bg-purple-50,.bg-red-50) {background:var(--wash)}
+html:root :is(.border-blue-200,.border-amber-200,.border-emerald-200,.border-purple-200,.border-purple-300,.border-red-200) {border-color:var(--outline)}
+html:root :is(.border-blue-600,.border-emerald-500,.border-red-500,.border-amber-500,.border-indigo-500) {border-color:var(--link)}
+html:root :is(.bg-emerald-500,.bg-purple-500,.bg-amber-500,.bg-indigo-500,.bg-red-500,.w-16.bg-blue-600) {background:var(--link)}
+html:root #about :is(.bg-gradient-to-tr,.bg-gradient-to-b) {background:var(--link)}
+html:root #about .bg-gradient-to-r {background:var(--tint)}
+html:root #experience .bg-gradient-to-b {background:var(--outline)}
+/* Sales figures and status */
+html:root #hero :is(.kpi-counter,.animate-float .text-sm,.animate-float .text-base),html:root #experience li .mr-2,html:root #projects .project-card span.text-xs.font-bold {color:var(--accent)}
+html:root #hero .bg-emerald-50,html:root #hero .animate-float .w-8,html:root #projects .project-card span.text-xs.font-bold {background:var(--highlight);border-color:var(--highlight-line);color:var(--accent-text)}
+html:root #hero .bg-emerald-500 {background:var(--accent)}
+/* Four tonal panels with a shared foreground */
+html:root #projects .project-card .bg-gradient-to-br {background:var(--p1);color:white}
+html:root #projects .project-card:nth-child(2) .bg-gradient-to-br {background:var(--p2)}
+html:root #projects .project-card:nth-child(3) .bg-gradient-to-br {background:var(--p3)}
+html:root #projects .project-card:nth-child(4) .bg-gradient-to-br {background:var(--p4)}
+html:root #projects .bg-gradient-to-br .text-xs {color:var(--pale)}
+html:root #projects .bg-gradient-to-br .backdrop-blur-md {background:rgb(255 255 255 / 9%);color:white}
+html:root #projects .project-card a:hover {background:var(--brand);color:white}
+html:root #contact a.hover\:bg-blue-600:hover {background:var(--brand);color:white}
+html:root .toast.bg-red-600 {background:#9b3131}
+
+
+html:root .toast.bg-blue-600 {border-color:var(--pale)}
+html:root #about .glass-card .w-12 {box-shadow:0 2px 4px rgb(10 16 22 / 8%)}
+html:root .mobile-nav-link:hover {background:var(--tint)}
+html:root #about .codex-mark {background-color:#22272C}

@@ -3,6 +3,13 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      borderRadius: {
+        DEFAULT: '2px',
+        lg: '3px',
+        xl: '4px',
+        '2xl': '6px',
+        '3xl': '8px',
+      },
       colors: {
         brand: {
           50: '#eff6ff',
